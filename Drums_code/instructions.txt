@@ -1,0 +1,14 @@
+Running the project in ubuntu:
+
+(replace with your path)
+cd /mnt/c/Users/brian/OneDrive/Desktop/PPL/Final/
+
+rm -rf ~/myenv
+python3 -m venv ~/myenv
+~/myenv/bin/pip install numpy
+~/myenv/bin/pip install sounddevice
+sudo apt update
+sudo apt install libportaudio2
+
+(replace with your file)
+~/myenv/bin/python your_script.py
