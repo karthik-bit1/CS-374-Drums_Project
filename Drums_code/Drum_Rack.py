@@ -268,17 +268,17 @@ def create_sound(
         times, decay = make_times(16.0, length)
         count = len(times)
 
-        # The tuned body of the drum
+        # Tuned body of the drum
         phase = sweep_phase(times, 260 * pitch, 180 * pitch, 40)
         body = np.sin(phase) * envelope(times, 28 / length)
 
-        # The snare wires: filtered noise.
+        # Snare wires: filtered noise.
         rattle = make_noise(
             rng, count, 1500 * pitch, min(9000 * pitch, 18000)
         )
         rattle = rattle * envelope(times, decay)
 
-        # A very short bright crack at the start.
+        # Short bright crack at the start.
         crack = make_noise(rng, count, 2500, 10000)
         crack = crack * np.exp(-150 * times)
         crack = crack * np.minimum(1.0, times / 0.0002)
@@ -302,7 +302,6 @@ def create_sound(
         phase = sweep_phase(times, start, base, 20)
         body = np.sin(phase) * envelope(times, decay)
 
-        # A quieter, faster overtone gives the shell some character.
         overtone = np.sin(1.58 * phase) * envelope(times, decay * 2)
 
         stick = make_noise(rng, len(times), 2000, 8000)
